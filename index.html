@@ -38,6 +38,12 @@
       transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
+    .card:focus-visible {
+      outline: 3px solid rgba(255, 255, 255, 0.8);
+      outline-offset: 6px;
+      border-radius: 8px;
+    }
+
     .card.flipped {
       transform: rotateY(180deg);
     }
@@ -288,7 +294,7 @@
 </head>
 <body>
   <div class="card-container">
-    <div class="card" id="card" onclick="this.classList.toggle('flipped')">
+    <div class="card" id="card" tabindex="0" role="button" aria-label="名刺を裏返す" onclick="this.classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
       
       <!-- 表面 -->
       <div class="card-face card-front">

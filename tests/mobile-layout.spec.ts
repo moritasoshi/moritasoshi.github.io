@@ -77,4 +77,33 @@ test.describe('名刺カードのモバイル表示', () => {
     await card.click();
     await expect(card).not.toHaveClass(/flipped/);
   });
+
+  test('Tabキーでカードにフォーカスが当たる', async ({ page }) => {
+    await page.goto('/');
+    await page.keyboard.press('Tab');
+    await expect(page.locator('.card')).toBeFocused();
+  });
+
+  test('Enterキーでカードがフリップする', async ({ page }) => {
+    await page.goto('/');
+    const card = page.locator('.card');
+
+    await card.focus();
+    await expect(card).not.toHaveClass(/flipped/);
+
+    await page.keyboard.press('Enter');
+    await expect(card).toHaveClass(/flipped/);
+
+    await page.keyboard.press('Enter');
+    await expect(card).not.toHaveClass(/flipped/);
+  });
+
+  test('Spaceキーでカードがフリップする', async ({ page }) => {
+    await page.goto('/');
+    const card = page.locator('.card');
+
+    await card.focus();
+    await page.keyboard.press('Space');
+    await expect(card).toHaveClass(/flipped/);
+  });
 });
