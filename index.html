@@ -17,7 +17,12 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background-color: #1f1a16;
+      background-image:
+        radial-gradient(at 0% 0%, #4a3020 0%, transparent 50%),
+        radial-gradient(at 100% 0%, #2d2538 0%, transparent 50%),
+        radial-gradient(at 100% 100%, #1e3328 0%, transparent 50%),
+        radial-gradient(at 0% 100%, #3d2a18 0%, transparent 50%);
       font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
       padding: 20px;
     }
@@ -26,7 +31,9 @@
       perspective: 1000px;
       width: 100%;
       max-width: 550px;
-      aspect-ratio: 91 / 55; /* 日本の名刺比率 */
+      aspect-ratio: 91 / 55;
+      position: relative;
+      z-index: 1;
     }
 
     .card {
@@ -39,9 +46,9 @@
     }
 
     .card:focus-visible {
-      outline: 3px solid rgba(255, 255, 255, 0.8);
+      outline: 3px solid rgba(180, 160, 120, 0.5);
       outline-offset: 6px;
-      border-radius: 8px;
+      border-radius: 6px;
     }
 
     .card.flipped {
@@ -53,11 +60,12 @@
       width: 100%;
       height: 100%;
       backface-visibility: hidden;
-      background: #ffffff;
-      border-radius: 8px;
-      box-shadow: 
-        0 25px 50px -12px rgba(0, 0, 0, 0.25),
-        0 0 0 1px rgba(0, 0, 0, 0.05);
+      background: linear-gradient(170deg, #f7f5f0 0%, #ede8de 100%);
+      border-radius: 6px;
+      box-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.12),
+        0 8px 24px rgba(0, 0, 0, 0.18),
+        0 30px 60px -15px rgba(0, 0, 0, 0.4);
       padding: 32px 40px;
       display: flex;
       flex-direction: column;
@@ -77,14 +85,14 @@
     .title-block .title {
       font-size: 11px;
       font-weight: 500;
-      color: #6b7280;
+      color: #7a7168;
       letter-spacing: 0.1em;
       margin-bottom: 4px;
     }
 
     .title-block .company {
       font-size: 13px;
-      color: #374151;
+      color: #3d3730;
       font-weight: 500;
     }
 
@@ -109,14 +117,14 @@
     .name-jp {
       font-size: 28px;
       font-weight: 700;
-      color: #111827;
+      color: #1a1814;
       letter-spacing: 0.15em;
       margin-bottom: 6px;
     }
 
     .name-en {
       font-size: 12px;
-      color: #6b7280;
+      color: #7a7168;
       letter-spacing: 0.2em;
       text-transform: uppercase;
     }
@@ -132,19 +140,19 @@
       align-items: center;
       gap: 10px;
       font-size: 14px;
-      color: #374151;
+      color: #3d3730;
       text-decoration: none;
       transition: color 0.2s;
     }
 
     .contact-item:hover {
-      color: #667eea;
+      color: #9e8a6e;
     }
 
     .contact-item svg {
       width: 18px;
       height: 18px;
-      color: #9ca3af;
+      color: #a09688;
       flex-shrink: 0;
     }
 
@@ -155,7 +163,7 @@
     }
 
     .back-header {
-      border-bottom: 1px solid #e5e7eb;
+      border-bottom: 1px solid #ddd7ce;
       padding-bottom: 16px;
       margin-bottom: 20px;
     }
@@ -163,7 +171,7 @@
     .back-title {
       font-size: 14px;
       font-weight: 600;
-      color: #111827;
+      color: #1a1814;
       letter-spacing: 0.05em;
     }
 
@@ -178,7 +186,7 @@
     .section-title {
       font-size: 10px;
       font-weight: 600;
-      color: #6b7280;
+      color: #7a7168;
       letter-spacing: 0.15em;
       text-transform: uppercase;
       margin-bottom: 8px;
@@ -186,7 +194,7 @@
 
     .section-content {
       font-size: 12px;
-      color: #374151;
+      color: #3d3730;
       line-height: 1.7;
     }
 
@@ -197,8 +205,8 @@
     }
 
     .skill-tag {
-      background: #f3f4f6;
-      color: #374151;
+      background: #e8e2d8;
+      color: #3d3730;
       padding: 4px 10px;
       border-radius: 4px;
       font-size: 11px;
@@ -206,8 +214,8 @@
     }
 
     .skill-tag.primary {
-      background: #1f2937;
-      color: white;
+      background: #2d2822;
+      color: #f0ebe2;
     }
 
     /* === ヒント === */
@@ -216,24 +224,24 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(180, 160, 130, 0.6);
       font-size: 12px;
       display: flex;
       align-items: center;
       gap: 6px;
       animation: pulse 2s infinite;
+      z-index: 1;
     }
 
     @keyframes pulse {
-      0%, 100% { opacity: 0.6; }
-      50% { opacity: 1; }
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.8; }
     }
 
     /* === レスポンシブ（スマホ縦向き名刺） === */
-    /* iPhone 12 (390px) を含む一般的なスマホをカバー */
     @media (max-width: 600px) {
       .card-container {
-        aspect-ratio: 55 / 91; /* 縦向き名刺比率 */
+        aspect-ratio: 55 / 91;
         max-width: 320px;
       }
 
